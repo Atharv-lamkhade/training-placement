@@ -47,15 +47,17 @@
 
 
 
-class course_info:
-    def __init__(self, course_name, course_duration):
+class Course_info:
+    collegeName = "Saraswati"
+
+    def __init__(self, course_name, number):
         self.course_name = course_name
-        self.course_duration = course_duration
+        self.number = number
 
-    def display_info(self):
-        print("Course Name:", self.course_name)
-        print("Course Duration:", self.course_duration)
+    def showInfo(self):
+        print(f"My course is {self.course_name} of duration {self.number} years at {Course_info.collegeName}")
 
 
-course_name = input("Enter the course name: ")
-course_duration = input("Enter the course duration: ")
+c1 = Course_info("CSE AIML", 4)
+
+c1.showInfo()
