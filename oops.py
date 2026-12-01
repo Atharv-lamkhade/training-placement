@@ -61,3 +61,8 @@ class Course_info:
 c1 = Course_info("CSE AIML", 4)
 
 c1.showInfo()
+
+
+
+
+
