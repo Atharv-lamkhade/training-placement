@@ -1,0 +1,22 @@
+INSERT INTO Departments (department_id, department_name, manager_id, location_id)
+VALUES
+(1, 'Customer Support', 205, 1700),
+(2, 'Research and Development', 206, 2400),
+(3, 'Quality Assurance', 207, 1800),
+(4, 'Information Security', 208, 1400),
+(5, 'Data Analytics', 209, 2400),
+(6, 'Software Development', 210, 1400),
+(7, 'Database Administration', 211, 1700),
+(8, 'Digital Marketing', 212, 1800),
+(9, 'Logistics', 213, 1500),
+(10, 'Business Development', 214, 2700),
+(11, 'Project Management', 215, 2400),
+(12, 'Technical Support', 216, 1400),
+(13, 'Training and Development', 217, 1700),
+(14, 'Product Management', 218, 1800),
+(15, 'Compliance', 219, 2400),
+(16, 'Internal Audit', 220, 1700),
+(17, 'Cloud Computing', 221, 1400),
+(18, 'Artificial Intelligence', 222, 2400),
+(19, 'Machine Learning', 223, 1800),
+(20, 'Cyber Security', 224, 1400);
