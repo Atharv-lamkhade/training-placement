@@ -18,33 +18,54 @@ try:
 
         cursor = connection.cursor()
 
-        # Insert a new department
-        insert_query = """
-            INSERT INTO departments
-            (DepartmentID, DepartmentName, Location)
-            VALUES (%s, %s, %s)
-        """
+        # ################ Insert new departments ########
+        # insert_query = """
+        #     INSERT INTO departments
+        #     (DepartmentID, DepartmentName, Location)
+        #     VALUES (%s, %s, %s)
+        # """
+        # values = [
+        #     (8, "social media", "Mumbai"),
+        #     (9, "PR", "PUNE"),
+        #     (10, "NGO", "bangalore"),
+        #     (11, "Data science", "Bangalore")
+        # ]
+        # cursor.executemany(insert_query, values)
+        # connection.commit()
+        # print("Department inserted successfully!")
 
-        values = [
-            (8 , "social media" , "Mumbai"),
-            (9 , "PR","PUNE"),
-            (10 ,"NGO","bangalore"),
-            (11 ,"Data science","Bangalore")            
-        
-        ]
+        # ################ Update row #####################
+        # query = "UPDATE employees SET lastName = 'Sharma' WHERE FirstName = 'Rohit'"
+        # cursor.execute(query)
+        # connection.commit()
 
-        cursor.executemany(insert_query, values)
-        connection.commit()
+        # ################ Delete row #####################
+        # query = "DELETE FROM employee_project WHERE EmployeeID = 1"
+        # query = "DELETE FROM employees WHERE FirstName = 'Rahul'"
+        # cursor.execute(query)
+        # connection.commit()
 
-        print("Department inserted successfully!")
+        # ################ Fetch with WHERE ###############
+        print("\n--- Departments in Delhi ---")
+        cursor.execute("SELECT * FROM departments WHERE location = 'delhi'")
+        for data in cursor.fetchall():
+            print(data)
 
-        # Display all tables
+        # ################ Order By #######################
+        print("\n--- Departments Ordered by Name ---")
+        cursor.execute("SELECT * FROM departments ORDER BY DepartmentName ASC")
+        for row in cursor.fetchall():
+            print(row)
+
+        # ################ Join (Placeholder) #############
+        # Add your JOIN query here when ready
+
+        # ################ Display all tables #############
         cursor.execute("SHOW TABLES")
         tables = cursor.fetchall()
 
         for table in tables:
             table_name = table[0]
-
             print("\n", table_name)
 
             # Display all records from each table
@@ -52,13 +73,11 @@ try:
 
             # Get column names
             columns = [col[0] for col in cursor.description]
-
             print(" | ".join(columns))
             print("-" * 60)
 
             # Get all records
             rows = cursor.fetchall()
-
             for row in rows:
                 print(" | ".join(str(value) for value in row))
 
